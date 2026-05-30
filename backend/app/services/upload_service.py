@@ -15,7 +15,7 @@ class UploadService:
     DATE_FORMATS = ["%Y-%m-%d", "%d-%m-%Y", "%m/%d/%Y", "%d/%m/%Y", "%Y/%m/%d", "%Y-%m-%d %H:%M:%S"]
 
     @classmethod
-    async def process_upload(cls, db: Session, file: UploadFile, user_id: str) -> schemas.ValidationReport:
+    async def process_upload(cls, db: Session, file: UploadFile) -> schemas.ValidationReport:
         # Check filename extension
         if not file.filename.endswith('.csv'):
             raise HTTPException(
@@ -93,7 +93,7 @@ class UploadService:
         max_idx = max(header_indices.values())
 
         # Create Upload Record beforehand (only metadata)
-        upload = UploadRepository.create(db, user_id, file.filename)
+        upload = UploadRepository.create(db, file.filename)
         upload_id = upload.id
 
         # Validate rows

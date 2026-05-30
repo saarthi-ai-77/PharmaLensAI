@@ -7,7 +7,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from backend.app.database import engine, Base
 from backend.app.config import FRONTEND_URL, ENVIRONMENT
-from backend.app.routers import auth, sales, analytics, ai
+from backend.app.routers import sales, analytics, ai
 
 # Setup logging configuration
 logging.basicConfig(
@@ -109,7 +109,6 @@ def health_check():
     return {"status": "healthy"}
 
 # 5. Register Clean Architecture API Routers
-app.include_router(auth.router)
 app.include_router(sales.router)
 app.include_router(analytics.router)
 app.include_router(ai.router)

@@ -2,32 +2,6 @@ from pydantic import BaseModel, EmailStr, Field
 from datetime import datetime, date
 from typing import List, Optional
 
-# --- User Auth ---
-class UserCreate(BaseModel):
-    name: str = Field(..., min_length=1, max_length=100)
-    email: EmailStr
-    password: str = Field(..., min_length=6, max_length=100)
-
-class UserLogin(BaseModel):
-    email: EmailStr
-    password: str
-
-class UserResponse(BaseModel):
-    id: str
-    name: str
-    email: EmailStr
-
-    class Config:
-        from_attributes = True
-
-class Token(BaseModel):
-    access_token: str
-    token_type: str
-
-class TokenData(BaseModel):
-    email: Optional[str] = None
-
-
 # --- CSV Validation ---
 class ValidationErrorItem(BaseModel):
     row: int
@@ -47,7 +21,6 @@ class UploadResponse(BaseModel):
     id: str
     filename: str
     uploaded_at: datetime
-    user_id: str
 
     class Config:
         from_attributes = True

@@ -4,7 +4,7 @@ from typing import Optional
 from backend.app.database import get_db
 from backend.app.services.analytics_service import AnalyticsService
 from backend.app.repositories.upload_repository import UploadRepository
-from backend.app import schemas, auth, models
+from backend.app import schemas, models
 
 router = APIRouter(prefix="/api/analytics", tags=["Analytics Dashboard"])
 
@@ -15,13 +15,12 @@ def get_analytics(
     region: Optional[str] = Query(None),
     start_date: Optional[str] = Query(None),
     end_date: Optional[str] = Query(None),
-    db: Session = Depends(get_db),
-    current_user: models.User = Depends(auth.get_current_user)
+    db: Session = Depends(get_db)
 ):
     """Fetches sales aggregated values, region shares, and monthly growth rates"""
     # 1. Resolve Upload ID
     if not upload_id:
-        latest = UploadRepository.get_latest_by_user(db, current_user.id)
+        latest = UploadRepository.get_latest(db)
         if not latest:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
@@ -29,12 +28,12 @@ def get_analytics(
             )
         upload_id = latest.id
     else:
-        # Verify dataset ownership
-        upload = UploadRepository.get_by_id(db, upload_id, current_user.id)
+        # Verify dataset exists
+        upload = UploadRepository.get_by_id(db, upload_id)
         if not upload:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Access denied or dataset not found."
+                detail="Dataset not found."
             )
 
     return AnalyticsService.get_dashboard_analytics(

@@ -118,7 +118,7 @@ export default function ChatAnalyst({ uploadId }: ChatAnalystProps) {
   };
 
   return (
-    <div className="flex flex-col h-[500px] rounded-2xl border border-white/10 bg-slate-900/60 shadow-2xl backdrop-blur-xl">
+    <div className="flex flex-col h-[500px] rounded-xl border border-slate-900 bg-slate-900/30 shadow-sm">
       {/* Header */}
       <div className="flex items-center justify-between border-b border-white/10 px-6 py-4">
         <div className="flex items-center gap-3">

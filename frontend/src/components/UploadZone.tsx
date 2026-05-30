@@ -98,8 +98,8 @@ export default function UploadZone({ onUploadSuccess }: UploadZoneProps) {
   };
 
   return (
-    <div className="w-full rounded-2xl border border-white/10 bg-slate-900/40 p-6 shadow-xl backdrop-blur-xl">
-      <h3 className="text-xl font-bold text-white mb-2">Upload Sales Dataset</h3>
+    <div className="w-full rounded-xl border border-slate-900 bg-slate-900/30 p-6 shadow-sm">
+      <h3 className="text-lg font-bold text-white mb-2">Upload Sales Dataset</h3>
       <p className="text-sm text-slate-400 mb-6">
         Upload your pharmaceutical billing log in CSV format. Max size 20MB. Requires: Date, Product, Quantity, Revenue, Region.
       </p>

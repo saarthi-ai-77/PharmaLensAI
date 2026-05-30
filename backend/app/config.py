@@ -15,7 +15,6 @@ ENVIRONMENT = os.getenv("ENVIRONMENT", "production")
 # Define required variables
 REQUIRED_VARS = {
     "DATABASE_URL": DATABASE_URL,
-    "JWT_SECRET": JWT_SECRET,
     "GROQ_API_KEY": GROQ_API_KEY,
     "FRONTEND_URL": FRONTEND_URL
 }
